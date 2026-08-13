@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amanda — Padaria e Confeitaria Artesanal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  :root {
+    --amanda-brown-dark: #2B1D1A;
+    --amanda-brown-mid: #3A2722;
+    --amanda-gold: #D8C27A;
+    --amanda-offwhite: #F8F5F0;
+    --amanda-carmine: #D9082F;
+    --amanda-carmine-hover: #C00729;
+    --amanda-icon-bg: #FBE7EA;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Jost", Arial, sans-serif;
+    background-color: var(--amanda-offwhite);
+  }
+
+  /* ---------- Header ---------- */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--amanda-brown-dark);
+    border-bottom: 1px solid var(--amanda-brown-mid);
+  }
+
+  .header__inner {
+    margin: 0 auto;
+    max-width: 1200px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+
+  @media (min-width: 768px) {
+    .header__inner { height: 72px; padding: 0 32px; }
+  }
+
+  .header__logo {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--amanda-gold);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .header__logo:hover { color: var(--amanda-offwhite); }
+
+  @media (min-width: 768px) {
+    .header__logo { font-size: 30px; }
+  }
+
+  .header__nav {
+    display: none;
+    align-items: center;
+    gap: 36px;
+  }
+
+  @media (min-width: 768px) {
+    .header__nav { display: flex; }
+  }
+
+  .header__link {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: rgba(248, 245, 240, 0.9);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .header__link:hover { color: var(--amanda-gold); }
+
+  .header__budget-btn {
+    font-family: "Jost", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--amanda-offwhite);
+    background-color: var(--amanda-carmine);
+    border: none;
+    border-radius: 9999px;
+    padding: 10px 24px;
+    margin-left: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .header__budget-btn:hover { background-color: var(--amanda-carmine-hover); }
+
+  .header__budget-btn--mobile {
+    margin-left: 0;
+    margin-top: 8px;
+    width: 100%;
+    max-width: 220px;
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+
+  .header__burger {
+    position: relative;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  @media (min-width: 768px) {
+    .header__burger { display: none; }
+  }
+
+  .header__burger-line {
+    width: 24px;
+    height: 1.5px;
+    background-color: var(--amanda-gold);
+    transition: transform 0.3s ease, opacity 0.2s ease;
+  }
+
+  .header__burger.is-open .header__burger-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .header__burger.is-open .header__burger-line:nth-child(2) { opacity: 0; }
+  .header__burger.is-open .header__burger-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .header__mobile-menu {
+    overflow: hidden;
+    background-color: var(--amanda-brown-dark);
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+  }
+
+  .header__mobile-menu.is-open { max-height: 420px; opacity: 1; }
+
+  @media (min-width: 768px) {
+    .header__mobile-menu { display: none; }
+  }
+
+  .header__mobile-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 32px 20px;
+    border-top: 1px solid var(--amanda-brown-mid);
+  }
+
+  .header__mobile-nav .header__link { font-size: 15px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image:
+      linear-gradient(rgba(35, 20, 15, 0.55), rgba(35, 20, 15, 0.55)),
+      url("/images/amanda-hero-bg.jpg");
+    background-color: var(--amanda-brown-mid);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .hero { min-height: 450px; }
+  }
+
+  @media (max-width: 767px) {
+    .hero { background-position: center 30%; }
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 720px;
+    padding: 0 24px;
+  }
+
+  .hero__eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amanda-gold);
+    margin: 0 0 16px;
+  }
+
+  .hero__title {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.15;
+    color: var(--amanda-offwhite);
+    margin: 0 0 32px;
+  }
+
+  @media (min-width: 640px) {
+    .hero__title { font-size: 48px; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__title { font-size: 60px; }
+  }
+
+  .hero__cta {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--amanda-offwhite);
+    background-color: var(--amanda-carmine);
+    border: none;
+    border-radius: 9999px;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .hero__cta:hover { background-color: var(--amanda-carmine-hover); }
+  .hero__cta:focus-visible { outline: 2px solid var(--amanda-gold); outline-offset: 3px; }
+
+  /* ---------- Diferenciais ---------- */
+  .diferenciais {
+    background-color: var(--amanda-offwhite);
+    padding: 64px 24px;
+  }
+
+  @media (min-width: 768px) {
+    .diferenciais { padding: 80px 32px; }
+  }
+
+  .diferenciais__grid {
+    margin: 0 auto;
+    max-width: 1160px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 640px) {
+    .diferenciais__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .diferenciais__grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  }
+
+  .diferenciais__card {
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(43, 29, 26, 0.06);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .diferenciais__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(43, 29, 26, 0.1);
+  }
+
+  .diferenciais__icon-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--amanda-icon-bg);
+    color: var(--amanda-carmine);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .diferenciais__title {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--amanda-brown-dark);
+    margin: 0 0 12px;
+  }
+
+  @media (min-width: 768px) {
+    .diferenciais__title { font-size: 24px; }
+  }
+
+  .diferenciais__description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #6B5B54;
+    margin: 0;
+    max-width: 30ch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header__mobile-menu,
+    .header__burger-line,
+    .hero__cta,
+    .diferenciais__card {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#inicio" class="header__logo">Amanda</a>
+
+      <nav aria-label="Navegação principal" class="header__nav">
+        <a href="#inicio" class="header__link">INÍCIO</a>
+        <a href="#sobre" class="header__link">SOBRE NÓS</a>
+        <a href="#menu" class="header__link">MENU</a>
+        <a href="#blog" class="header__link">BLOG</a>
+        <a href="#contato" class="header__link">CONTATO</a>
+        <button type="button" class="header__budget-btn">ORÇAMENTO</button>
+      </nav>
+
+      <button
+        type="button"
+        id="burgerBtn"
+        class="header__burger"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="header__burger-line"></span>
+        <span class="header__burger-line"></span>
+        <span class="header__burger-line"></span>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="header__mobile-menu">
+      <nav aria-label="Navegação principal — mobile" class="header__mobile-nav">
+        <a href="#inicio" class="header__link">INÍCIO</a>
+        <a href="#sobre" class="header__link">SOBRE NÓS</a>
+        <a href="#menu" class="header__link">MENU</a>
+        <a href="#blog" class="header__link">BLOG</a>
+        <a href="#contato" class="header__link">CONTATO</a>
+        <button type="button" class="header__budget-btn header__budget-btn--mobile">ORÇAMENTO</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Apresentação da Amanda — padaria e confeitaria artesanal">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Bem-vindo à tradição</p>
+      <h1 class="hero__title">O Sabor Que<br />Você Merece</h1>
+      <button type="button" class="hero__cta">Ver Nossas Delícias</button>
+    </div>
+  </section>
+
+  <!-- ============ DIFERENCIAIS ============ -->
+  <section class="diferenciais" aria-label="Nossos diferenciais">
+    <div class="diferenciais__grid">
+
+      <div class="diferenciais__card">
+        <div class="diferenciais__icon-wrap">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8h13v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Z" />
+            <path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16" />
+            <path d="M7 3c-.5 1 0 1.5-.5 2.5" />
+            <path d="M11 3c-.5 1 0 1.5-.5 2.5" />
+          </svg>
+        </div>
+        <h3 class="diferenciais__title">Tradição</h3>
+        <p class="diferenciais__description">Receitas passadas de geração em geração, mantendo o sabor autêntico.</p>
+      </div>
+
+      <div class="diferenciais__card">
+        <div class="diferenciais__icon-wrap">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 21c8 0 14-6 14-14V5h-2C9 5 5 11 5 19v2Z" />
+            <path d="M5 21c3-6 6-9 12-12" />
+          </svg>
+        </div>
+        <h3 class="diferenciais__title">Ingredientes Frescos</h3>
+        <p class="diferenciais__description">Selecionamos apenas os melhores ingredientes todos os dias para você.</p>
+      </div>
+
+      <div class="diferenciais__card">
+        <div class="diferenciais__icon-wrap">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-9.8-9.2C.6 7.7 2.4 4.5 5.8 4c2-.3 3.8.7 6.2 3 2.4-2.3 4.2-3.3 6.2-3 3.4.5 5.2 3.7 3.6 7.3-2.3 4.6-9.8 9.2-9.8 9.2Z" />
+          </svg>
+        </div>
+        <h3 class="diferenciais__title">Feito Com Amor</h3>
+        <p class="diferenciais__description">Cada pão e doce preparado por confeiteiros apaixonados pelo que fazem.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const burgerBtn = document.getElementById("burgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = burgerBtn.classList.toggle("is-open");
+      mobileMenu.classList.toggle("is-open", isOpen);
+      burgerBtn.setAttribute("aria-expanded", String(isOpen));
+      burgerBtn.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    });
+
+    // Fecha o menu mobile ao clicar em um link
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        burgerBtn.classList.remove("is-open");
+        mobileMenu.classList.remove("is-open");
+        burgerBtn.setAttribute("aria-expanded", "false");
+        burgerBtn.setAttribute("aria-label", "Abrir menu");
+        document.body.style.overflow = "";
+      });
+    });
+  </script>
+
+</body>
+</html>
